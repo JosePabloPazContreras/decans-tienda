@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | DECANS_STP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar / Encabezado -->
+    <header class="bg-black text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider">DECANS_<span class="text-gray-400">STP</span></h1>
+            
+            <div class="flex items-center gap-4">
+                <!-- Nuevo botón para ir al perfil del cliente -->
+                <a href="cliente.html" class="hover:text-gray-300 transition text-sm font-semibold">
+                    👤 Mi Cuenta
+                </a>
+                
+                <!-- Botón del carrito -->
+                <button onclick="toggleCarrito()" class="flex items-center gap-2 cursor-pointer bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded transition">
+                    <span>🛒 Carrito:</span>
+                    <span id="cart-total-header" class="font-bold">$0.00</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal (Catálogo) -->
+    <main class="container mx-auto p-6">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold mb-2">Nuestro Catálogo</h2>
+            <p class="text-gray-600">Selecciona tu fragancia y los mililitros deseados.</p>
+        </div>
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Inyectado por JS -->
+        </div>
+    </main>
+
+    <!-- Modal del Carrito -->
+    <div id="modal-carrito" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white w-full max-w-md p-6 rounded-lg shadow-xl max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Tu Pedido</h2>
+                <button onclick="toggleCarrito()" class="text-gray-500 hover:text-black text-xl font-<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECANS_STP | Tienda y Cliente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-black text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider cursor-pointer" onclick="mostrarTienda()">DECANS_<span class="text-gray-400">STP</span></h1>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="mostrarTienda()" class="hover:text-gray-300 transition text-sm font-semibold hidden md:block">🏠 Catálogo</button>
+                <button onclick="mostrarCuenta()" class="hover:text-gray-300 transition text-sm font-semibold">👤 Mi Cuenta</button>
+                <button onclick="toggleCarrito()" class="flex items-center gap-2 cursor-pointer bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded transition">
+                    <span>🛒</span> <span id="cart-total-header" class="font-bold">$0.00</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 container mx-auto p-6">
+        
+        <div id="pantalla-tienda" class="block">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">Nuestro Catálogo</h2>
+                <p class="text-gray-600">Selecciona tu fragancia y los mililitros deseados.</p>
+            </div>
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </div>
+
+        <div id="pantalla-cuenta" class="hidden flex-col items-center justify-center min-h-[60vh]">
+            
+            <div id="vista-auth" class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md border border-gray-200">
+                <h2 id="auth-titulo" class="text-2xl font-bold mb-6 text-center">Iniciar Sesión</h2>
+                <div class="space-y-4">
+                    <input type="text" id="input-user" class="w-full border-gray-300 rounded p-2 border focus:ring-black" placeholder="Usuario">
+                    <input type="password" id="input-pass" class="w-full border-gray-300 rounded p-2 border focus:ring-black" placeholder="Contraseña">
+                    <button onclick="procesarAuth()" id="btn-auth" class="w-full bg-black text-white py-2 rounded font-bold hover:bg-gray-800 transition">Entrar</button>
+                </div>
+                <div class="mt-6 text-center text-sm text-gray-600 bg-gray-50 p-3 rounded border">
+                    <span id="auth-pregunta">¿No tienes cuenta?</span> 
+                    <button onclick="cambiarModoAuth()" id="btn-cambiar-auth" class="font-bold text-blue-600 hover:underline ml-1">Regístrate aquí</button>
+                </div>
+            </div>
+
+            <div id="vista-panel" class="hidden w-full max-w-4xl">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold">Mi Cuenta</h2>
+                        <p class="text-gray-600 mt-1">Hola, <span id="nombre-usuario-display" class="font-bold text-black"></span></p>
+                    </div>
+                    <button onclick="cerrarSesion()" class="text-red-600 hover:underline font-semibold bg-red-50 px-3 py-1 rounded">Cerrar Sesión</button>
+                </div>
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="p-4 bg-gray-50 border-b"><h3 class="font-bold text-lg">Historial de Mis Pedidos</h3></div>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 border-b">
+                                <th class="p-4 font-semibold text-gray-600">No. Pedido</th>
+                                <th class="p-4 font-semibold text-gray-600">Detalle</th>
+                                <th class="p-4 font-semibold text-gray-600">Total</th>
+                                <th class="p-4 font-semibold text-gray-600">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-historial" class="divide-y divide-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="modal-carrito" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white w-full max-w-md p-6 rounded-lg shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Tu Pedido</h2>
+                <button onclick="toggleCarrito()" class="text-gray-500 hover:text-black text-xl font-bold">&times;</button>
+            </div>
+            <ul id="lista-carrito" class="divide-y divide-gray-200 mb-4">
+                <li class="text-gray-500 py-4 text-center">El carrito está vacío.</li>
+            </ul>
+            <div class="border-t pt-4">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Total:</span><span id="cart-total-modal">$0.00</span>
+                </div>
+                <button onclick="intentarPagar()" id="btn-pagar" class="w-full bg-black text-white py-3 rounded font-bold hover:bg-gray-800 transition-colors">Pagar por Transferencia</button>
+            </div>
+            <div id="datos-transferencia" class="hidden mt-6 bg-gray-50 p-4 rounded border border-gray-200">
+                <h3 class="font-bold text-green-700 mb-2">¡Pedido listo para confirmarse!</h3>
+                <p class="text-sm text-gray-600 mb-3">Transfiere el monto y finaliza tu pedido.</p>
+                <div class="text-sm space-y-1 bg-white p-3 border rounded mb-4">
+                    <p><strong>Banco:</strong> BBVA Bancomer</p>
+                    <p><strong>Titular:</strong> Jesús Tadeo Rojas Portillo</p>
+                    <p><strong>CLABE:</strong> 012 345 67890123456 7</p>
+                </div>
+                <button onclick="finalizarCompra()" class="w-full bg-green-600 text-white py-2 rounded font-bold hover:bg-green-700 transition">Ya transferí (Finalizar)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DATOS Y ESTADO ---
+        let perfumes = JSON.parse(localStorage.getItem('catalogo_decants'));
+        if (!perfumes || perfumes.length === 0) {
+            perfumes = [
+                { id: 1, marca: "Game of Spades", nombre: "Game of Spades Extrait", familia: "Oriental Amaderada", imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500&q=80", precios: { 3: 180, 5: 280, 10: 500 }, capacidadTotal: 100, mlRestantes: 75 },
+                { id: 2, marca: "Valentino", nombre: "Born in Roma Uomo", familia: "Amaderada Especiada", imagen: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500&q=80", precios: { 3: 150, 5: 240, 10: 450 }, capacidadTotal: 100, mlRestantes: 40 }
+            ];
+            localStorage.setItem('catalogo_decants', JSON.stringify(perfumes));
+        }
+
+        let carrito = [];
+        let modoRegistro = false;
+
+        // --- 2. NAVEGACIÓN ENTRE PANTALLAS ---
+        function mostrarTienda() {
+            document.getElementById('pantalla-tienda').classList.remove('hidden');
+            document.getElementById('pantalla-cuenta').classList.add('hidden');
+            document.getElementById('pantalla-cuenta').classList.remove('flex');
+            renderCatalog();
+        }
+
+        function mostrarCuenta() {
+            document.getElementById('pantalla-tienda').classList.add('hidden');
+            document.getElementById('pantalla-cuenta').classList.remove('hidden');
+            document.getElementById('pantalla-cuenta').classList.add('flex');
+            verificarSesion();
+        }
+
+        // --- 3. FUNCIONES DEL CATÁLOGO Y CARRITO ---
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = ''; 
+            perfumes.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+                        <img src="${p.imagen}" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <span class="text-xs font-bold uppercase text-gray-500">${p.marca}</span>
+                            <h3 class="text-xl font-bold mb-1">${p.nombre}</h3>
+                            <div class="mb-4 mt-2">
+                                <select id="size-${p.id}" class="w-full border-gray-300 rounded p-2 bg-gray-50 border">
+                                    <option value="3">3 ml - $${p.precios[3]}.00</option>
+                                    <option value="5">5 ml - $${p.precios[5]}.00</option>
+                                    <option value="10">10 ml - $${p.precios[10]}.00</option>
+                                </select>
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="w-full bg-black text-white py-2 rounded font-bold hover:bg-gray-800 transition">Agregar</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function addToCart(id) {
+            const p = perfumes.find(x => x.id === id);
+            const size = document.getElementById(`size-${id}`).value;
+            carrito.push({ nombre: p.nombre, ml: size, precio: p.precios[size] });
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            let total = 0;
+            lista.innerHTML = ''; 
+            if (carrito.length === 0) {
+                lista.innerHTML = '<li class="text-gray-500 py-4 text-center">El carrito está vacío.</li>';
+            } else {
+                carrito.forEach((item, index) => {
+                    total += item.precio;
+                    lista.innerHTML += `
+                        <li class="py-3 flex justify-between items-center border-b">
+                            <div><p class="font-bold text-sm">${item.nombre} (${item.ml}ml)</p></div>
+                            <div class="flex items-center gap-4"><span class="font-bold">$${item.precio}</span><button onclick="eliminarItem(${index})" class="text-red-500 text-xs">Quitar</button></div>
+                        </li>`;
+                });
+            }
+            document.getElementById('cart-total-header').innerText = `$${total}.00`;
+            document.getElementById('cart-total-modal').innerText = `$${total}.00`;
+        }
+
+        function eliminarItem(i) { carrito.splice(i, 1); actualizarCarrito(); }
+        
+        function toggleCarrito() {
+            document.getElementById('modal-carrito').classList.toggle('hidden');
+            document.getElementById('datos-transferencia').classList.add('hidden');
+            document.getElementById('btn-pagar').style.display = 'block';
+        }
+
+        function intentarPagar() {
+            if (carrito.length === 0) return alert("⚠️ Agrega productos al carrito.");
+            
+            const usuarioActual = localStorage.getItem('usuario_actual');
+            if (!usuarioActual) {
+                alert("Debes iniciar sesión para comprar.");
+                toggleCarrito();
+                mostrarCuenta(); // Lo lleva directo al login
+                return;
+            }
+            
+            document.getElementById('btn-pagar').style.display = 'none';
+            document.getElementById('datos-transferencia').classList.remove('hidden');
+        }
+
+        function finalizarCompra() {
+            const usuarioActual = localStorage.getItem('usuario_actual');
+            let pedidosGuardados = JSON.parse(localStorage.getItem('pedidos_decants')) || [];
+            const nuevoId = pedidosGuardados.length + 1;
+
+            pedidosGuardados.push({
+                id: nuevoId, cliente: usuarioActual,
+                detalle: carrito.map(i => `${i.nombre} (${i.ml}ml)`).join(', '),
+                total: carrito.reduce((sum, i) => sum + i.precio, 0), estado: "Pendiente"
+            });
+            localStorage.setItem('pedidos_decants', JSON.stringify(pedidosGuardados));
+
+            alert(`¡Gracias ${usuarioActual}! Tu pedido #${nuevoId} está en Mi Cuenta.`);
+            carrito = []; actualizarCarrito(); toggleCarrito();
+        }
+
+        // --- 4. FUNCIONES DEL CLIENTE (AUTH E HISTORIAL) ---
+        function cambiarModoAuth() {
+            modoRegistro = !modoRegistro;
+            document.getElementById('auth-titulo').innerText = modoRegistro ? "Crear Cuenta" : "Iniciar Sesión";
+            document.getElementById('btn-auth').innerText = modoRegistro ? "Registrarme" : "Entrar";
+            document.getElementById('btn-auth').className = modoRegistro ? "w-full bg-green-600 text-white py-2 rounded font-bold" : "w-full bg-black text-white py-2 rounded font-bold";
+            document.getElementById('auth-pregunta').innerText = modoRegistro ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?";
+            document.getElementById('btn-cambiar-auth').innerText = modoRegistro ? "Inicia sesión aquí" : "Regístrate aquí";
+        }
+
+        function procesarAuth() {
+            const user = document.getElementById('input-user').value.trim();
+            const pass = document.getElementById('input-pass').value.trim();
+            if (!user || !pass) return alert("Llena todos los campos.");
+
+            let usuarios = JSON.parse(localStorage.getItem('usuarios_decants')) || [];
+
+            if (modoRegistro) {
+                if (usuarios.find(u => u.username === user)) return alert("Usuario en uso.");
+                usuarios.push({ username: user, password: pass });
+                localStorage.setItem('usuarios_decants', JSON.stringify(usuarios));
+                alert("¡Cuenta creada!"); iniciarSesion(user);
+            } else {
+                if (usuarios.find(u => u.username === user && u.password === pass)) {
+                    iniciarSesion(user);
+                } else { alert("Datos incorrectos."); }
+            }
+        }
+
+        function iniciarSesion(u) { localStorage.setItem('usuario_actual', u); verificarSesion(); }
+        function cerrarSesion() { localStorage.removeItem('usuario_actual'); verificarSesion(); }
+
+        function verificarSesion() {
+            const u = localStorage.getItem('usuario_actual');
+            if (u) {
+                document.getElementById('vista-auth').classList.add('hidden');
+                document.getElementById('vista-panel').classList.remove('hidden');
+                document.getElementById('nombre-usuario-display').innerText = "@" + u;
+                cargarHistorial(u);
+            } else {
+                document.getElementById('vista-auth').classList.remove('hidden');
+                document.getElementById('vista-panel').classList.add('hidden');
+            }
+        }
+
+        function cargarHistorial(user) {
+            const pedidos = JSON.parse(localStorage.getItem('pedidos_decants')) || [];
+            const misPedidos = pedidos.filter(p => p.cliente === user);
+            const tabla = document.getElementById('tabla-historial');
+            tabla.innerHTML = '';
+            if (misPedidos.length === 0) return tabla.innerHTML = '<tr><td colspan="4" class="p-4 text-center">No hay compras.</td></tr>';
+            misPedidos.forEach(p => {
+                let color = p.estado === 'Pendiente' ? 'bg-yellow-100 text-yellow-600' : 'bg-green-100 text-green-600';
+                tabla.innerHTML += `<tr class="border-b"><td class="p-4 font-bold">#${p.id}</td><td class="p-4">${p.detalle}</td><td class="p-4">$${p.total}</td><td class="p-4"><span class="px-2 py-1 rounded text-xs font-bold ${color}">${p.estado}</span></td></tr>`;
+            });
+        }
+
+        // Iniciar
+        mostrarTienda();
+    </script>
+</body>
+</html>
